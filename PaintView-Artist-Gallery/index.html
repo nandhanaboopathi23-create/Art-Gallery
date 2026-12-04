@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100f">
+  <title>Atelier — Art, Artists & Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">A</span><span>ATELIER<small>THE ARTIST COLLECTION</small></span></a>
+    <nav class="main-nav">
+      <button class="nav-link active" data-view="home">Discover</button>
+      <button class="nav-link" data-view="artists">Artists</button>
+      <button class="nav-link" data-view="upload">Upload artwork <span class="plus">＋</span></button>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A DIGITAL ART HOUSE</p>
+        <h1>Art has a story.<br><em>Meet the artist.</em></h1>
+        <p class="hero-text">Explore remarkable works, discover the minds behind them, and follow each artist's creative journey.</p>
+        <button class="gold-button" id="exploreBtn">Explore the collection <span>↗</span></button>
+      </div>
+      <div class="hero-art">
+        <div class="hero-frame"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=88" alt="Classical painting in a gallery"></div>
+        <div class="hero-caption"><span>CURATED COLLECTION</span><b>Art beyond the ordinary</b></div>
+        <div class="hero-index">01 <i>—</i> 09</div>
+      </div>
+      <div class="hero-side-note">CREATIVITY · CULTURE · CONNECTION</div>
+    </section>
+
+    <section class="collection-section" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Selected <em>artworks</em></h2></div>
+        <p class="section-note">Choose any artwork to discover its artist<br>and explore their complete collection.</p>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="filter active" data-filter="all">All works <span>09</span></button>
+        <button class="filter" data-filter="Mira Sol">Mira Sol</button>
+        <button class="filter" data-filter="Arun Dev">Arun Dev</button>
+        <button class="filter" data-filter="Elena Voss">Elena Voss</button>
+      </div>
+      <div class="art-grid" id="artGrid"></div>
+    </section>
+
+    <section class="artist-feature" id="artistFeature">
+      <div class="feature-image"><img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1000&q=85" alt="Artist studio"></div>
+      <div class="feature-copy"><p class="eyebrow">BEHIND EVERY MASTERPIECE</p><h2>Discover the<br><em>creative mind.</em></h2><p>Every artist has a world of their own. Step inside their collection, find the works that speak to you, and follow the story behind every canvas.</p><button class="text-button" data-view="artists">Meet our artists <span>↗</span></button></div>
+    </section>
+
+    <section class="artist-section" id="artistSection">
+      <div class="section-heading"><div><p class="eyebrow">THE CREATORS</p><h2>Artists of <em>Atelier</em></h2></div><p class="section-note">Three distinct visions. One shared love<br>for making something meaningful.</p></div>
+      <div class="artist-list" id="artistList"></div>
+    </section>
+
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">A</span><span>ATELIER<small>THE ARTIST COLLECTION</small></span></a><span>AN INDEPENDENT DIGITAL GALLERY</span><span>© 2026 ATELIER</span></footer>
+
+  <div class="modal-backdrop" id="artModal" aria-hidden="true">
+    <div class="art-modal">
+      <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+      <div class="modal-image"><img id="modalImage" src="" alt=""></div>
+      <div class="modal-info">
+        <p class="eyebrow">ARTWORK DETAILS</p><h2 id="modalTitle"></h2><p class="modal-medium" id="modalMedium"></p>
+        <div class="artist-card"><div class="artist-avatar" id="artistAvatar"></div><div><small>CREATED BY</small><b id="modalArtist"></b></div><button id="viewArtistBtn">View artist ↗</button></div>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="other-works-title"><span>MORE FROM THIS ARTIST</span><span id="otherCount"></span></div>
+        <div class="other-works" id="otherWorks"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-view" id="artistsPage">
+    <div class="page-heading"><p class="eyebrow">THE PEOPLE BEHIND THE CANVAS</p><h1>Meet the <em>artists.</em></h1><p>Explore each artist and every artwork in their collection.</p></div>
+    <div class="artist-page-grid" id="artistPageGrid"></div>
+  </section>
+
+  <section class="page-view" id="uploadPage">
+    <div class="page-heading"><p class="eyebrow">ADD TO THE COLLECTION</p><h1>Upload your <em>artwork.</em></h1><p>Bring your art into the gallery. Your upload is saved in this browser.</p></div>
+    <form class="upload-form" id="uploadForm">
+      <label class="dropzone" for="artFile"><span class="upload-icon">↑</span><strong>Choose an artwork image</strong><small>JPG, PNG, WEBP · Select a file from your device</small><img id="uploadPreview" alt="Selected artwork preview"><input id="artFile" type="file" accept="image/*" required></label>
+      <div class="form-fields">
+        <label>Artwork title<input id="artTitle" type="text" placeholder="e.g. The Quiet Garden" required></label>
+        <label>Artist name<input id="artArtist" type="text" placeholder="e.g. Your name" required></label>
+        <label>Medium / year<input id="artMedium" type="text" placeholder="e.g. Oil on canvas · 2026"></label>
+        <label>Short story<textarea id="artStory" rows="4" placeholder="Tell us a little about this artwork..."></textarea></label>
+        <button class="gold-button submit-button" type="submit">Publish artwork <span>↗</span></button>
+        <p class="form-message" id="formMessage"></p>
+      </div>
+    </form>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
